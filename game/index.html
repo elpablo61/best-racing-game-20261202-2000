@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Coast Grand Prix — a sunset street-circuit racer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <!-- HUD: kept to the edges so the road stays clear. -->
+  <div id="hud-top">
+    <div class="hud-box">
+      <div id="hud-lap">LAP 1/3</div>
+      <div id="hud-pos">6th/6</div>
+    </div>
+    <div class="hud-box hud-title">EMBER COAST GRAND PRIX</div>
+    <div class="hud-box">
+      <canvas id="minimap" width="220" height="150"></canvas>
+    </div>
+  </div>
+  <div id="hud-bottom">
+    <div class="hud-box">
+      <div id="hud-car">Comet GT</div>
+      <div id="hud-time">0:00.000</div>
+      <div id="hud-best">BEST --:--.---</div>
+    </div>
+    <div class="hud-box speed-box">
+      <div><span id="hud-speed">0</span><span class="unit"> km/h</span></div>
+    </div>
+  </div>
+  <div id="hud-banner"></div>
+  <div id="hud-wrongway">WRONG WAY — TURN AROUND</div>
+  <div id="hud-corner">
+    <button id="pause-btn" type="button">II PAUSE</button>
+    <button id="mute-btn" type="button">SOUND ON</button>
+  </div>
+
+  <!-- Menu: pick a car, read the controls, start. -->
+  <div id="menu" class="overlay">
+    <div class="panel">
+      <h1>EMBER COAST<br>GRAND PRIX</h1>
+      <p class="subtitle">Sunset street circuit &middot; 3 laps &middot; 6 cars &middot; one coast road</p>
+      <p class="lede">Brake early for the hairpin, carry speed through the S-curves,
+      and take the win off Mira on the sea-front straight.</p>
+      <div id="car-cards"></div>
+      <button id="start-btn" type="button">START RACE</button>
+      <p class="controls">Drive: <b>W A S D</b> or <b>arrow keys</b> &middot; Handbrake/drift: <b>Space</b>
+      &middot; Pause: <b>P</b> &middot; Restart: <b>R</b> &middot; Mute: <b>M</b> &middot; Menus: mouse</p>
+    </div>
+  </div>
+
+  <!-- Results: the table after the flag. -->
+  <div id="results" class="overlay hidden">
+    <div class="panel">
+      <h1 id="results-title">You finished</h1>
+      <table id="results-table">
+        <thead><tr><th>POS</th><th>DRIVER</th><th>TIME</th><th>BEST LAP</th><th>GAP</th></tr></thead>
+        <tbody id="results-body"></tbody>
+      </table>
+      <div class="row">
+        <button id="again-btn" type="button">RACE AGAIN</button>
+        <button id="change-car-btn" type="button">CHANGE CAR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause. -->
+  <div id="pause" class="overlay hidden">
+    <div class="panel">
+      <h1>PAUSED</h1>
+      <div class="row">
+        <button id="resume-btn" type="button">RESUME</button>
+        <button id="restart-btn" type="button">RESTART</button>
+        <button id="quit-btn" type="button">QUIT TO MENU</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

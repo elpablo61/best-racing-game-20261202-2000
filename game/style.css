@@ -1,0 +1,296 @@
+/* Ember Coast Grand Prix — page and HUD styling. System fonts only:
+   the game loads nothing over the network, fonts included. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #0c0e12;
+  color: #f5f0e6;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 800px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #101820;
+}
+
+#game {
+  display: block;
+  width: 1280px;
+  height: 800px;
+}
+
+/* --- HUD: edges only, never over the racing line. --- */
+#hud-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 12px 14px;
+  pointer-events: none;
+}
+
+#hud-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 12px 14px;
+  pointer-events: none;
+}
+
+.hud-box {
+  background: rgba(8, 10, 14, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  padding: 8px 14px;
+}
+
+#hud-lap {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+#hud-pos {
+  font-size: 20px;
+  font-weight: 700;
+  color: #f5a623;
+}
+
+.hud-title {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #ffd9a0;
+  margin-top: 4px;
+}
+
+#minimap {
+  display: block;
+  width: 220px;
+  height: 150px;
+}
+
+#hud-car { font-size: 15px; font-weight: 700; }
+#hud-time { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+#hud-best { font-size: 13px; color: #b8c4cc; font-variant-numeric: tabular-nums; }
+
+.speed-box { text-align: right; padding: 6px 18px; }
+#hud-speed {
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.speed-box .unit { font-size: 17px; font-weight: 700; color: #b8c4cc; }
+
+#hud-banner {
+  position: absolute;
+  top: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(8, 10, 14, 0.85);
+  border: 1px solid #f5a623;
+  color: #ffd9a0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 10px 22px;
+  border-radius: 10px;
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+#hud-wrongway {
+  position: absolute;
+  top: 170px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(120, 10, 10, 0.9);
+  color: #fff;
+  font-size: 24px;
+  font-weight: 800;
+  padding: 10px 22px;
+  border-radius: 10px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+#hud-corner {
+  position: absolute;
+  top: 172px;
+  right: 14px;
+  display: flex;
+  gap: 8px;
+}
+
+#hud-corner button {
+  pointer-events: auto;
+  background: rgba(8, 10, 14, 0.72);
+  color: #f5f0e6;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+
+/* --- Overlays: menu, results, pause. --- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 8, 12, 0.72);
+  z-index: 5;
+}
+
+.hidden { display: none !important; }
+
+.panel {
+  background: #141a21;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 28px 34px;
+  max-width: 760px;
+  text-align: center;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+}
+
+.panel h1 {
+  margin: 0 0 6px;
+  font-size: 44px;
+  line-height: 1.02;
+  letter-spacing: 2px;
+  color: #ffb340;
+}
+
+.panel .subtitle {
+  margin: 0 0 10px;
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: #b8c4cc;
+}
+
+.panel .lede {
+  margin: 0 0 18px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+#car-cards {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.car-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+  background: #1c232c;
+  color: #f5f0e6;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 14px 10px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Car cards are <button>s inside .panel: outrank the generic panel
+   button rule so a selected card never gets dark text on a dark card. */
+.panel .car-card {
+  background: #1c232c;
+  color: #f5f0e6;
+}
+
+.panel .car-card.selected {
+  border-color: #f5a623;
+  background: #2e2a12;
+  color: #ffe9bd;
+}
+
+.car-card .swatch {
+  width: 58px;
+  height: 26px;
+  border-radius: 13px;
+  border: 2px solid rgba(0, 0, 0, 0.4);
+}
+
+.car-card .car-name { font-size: 17px; font-weight: 800; }
+.car-card .car-tag { font-size: 12.5px; color: #b8c4cc; line-height: 1.3; }
+.car-card .car-stats { font-size: 12px; color: #ffd9a0; font-variant-numeric: tabular-nums; }
+
+.panel button {
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #16130c;
+  background: #f5a623;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 26px;
+  cursor: pointer;
+}
+
+.panel button:hover { background: #ffb340; }
+
+.panel .controls {
+  margin: 16px 0 0;
+  font-size: 13.5px;
+  color: #b8c4cc;
+  line-height: 1.6;
+}
+
+.panel .row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+#results-table {
+  margin: 8px auto 0;
+  border-collapse: collapse;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+#results-table th, #results-table td {
+  padding: 7px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: left;
+}
+
+#results-table th { color: #b8c4cc; font-size: 13px; letter-spacing: 1px; }
+#results-table tr.me td { color: #ffd9a0; font-weight: 800; }
+#results-table .dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: baseline;
+}
