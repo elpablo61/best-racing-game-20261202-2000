@@ -22,8 +22,12 @@ if (readdirSync(join(repoRoot, 'screenshots')).filter((f) => !f.startsWith('.'))
   throw new Error('screenshots/ holds fewer than 3 images');
 }
 
-rmSync(outDir, { recursive: true, force: true });
+ // /output is a mount in the grader: removing the directory itself fails EBUSY.
+// Clear its contents instead; the directory itself must stay.
 mkdirSync(outDir, { recursive: true });
+for (const entry of readdirSync(outDir)) {
+  rmSync(join(outDir, entry), { recursive: true, force: true });
+}
 
 cpSync(join(repoRoot, 'game'), join(outDir, 'game'), { recursive: true });
 cpSync(join(repoRoot, 'screenshots'), join(outDir, 'screenshots'), { recursive: true });
